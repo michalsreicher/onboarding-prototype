@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  button,
+  input,
+  select,
+  textarea {
+    @apply appearance-none bg-transparent border-0 outline-none;
+  }
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  .all-unset {
+    all: unset;
+  }
+}
+
+@import url("https://fonts.googleapis.com/css?family=Albert+Sans:var(--text-body-lg-font-weight),var(--text-title-lg-font-weight),var(--text-body-md-font-weight),500,400");
+
+:root {
+  --primitives-color-base-white: rgba(255, 255, 255, 1);
+  --primitives-color-gray-100: rgba(250, 250, 250, 1);
+  --primitives-color-gray-500: rgba(191, 191, 191, 1);
+  --primitives-color-gray-700: rgba(89, 89, 89, 1);
+  --primitives-color-purple-50: rgba(238, 232, 251, 1);
+  --primitives-color-purple-500: rgba(94, 65, 227, 1);
+  --primitives-color-surface-100: rgba(67, 68, 71, 1);
+  --primitives-color-surface-200: rgba(57, 48, 97, 1);
+  --primitives-color-surface-300: rgba(45, 44, 49, 1);
+  --primitives-radius-100: 6px;
+  --primitives-radius-full: 9999px;
+  --primitives-space-100: 6px;
+  --primitives-space-1000: 60px;
+  --primitives-space-200: 12px;
+  --primitives-space-300: 18px;
+  --primitives-space-500: 30px;
+  --semantic-color-backdrop-heavy: rgba(0, 0, 0, 0.75);
+  --semantic-color-bg-floor: var(--primitives-color-surface-300);
+  --semantic-color-brand-primary: var(--primitives-color-purple-500);
+  --semantic-color-surface-default: var(--primitives-color-surface-100);
+  --semantic-color-surface-selected: var(--primitives-color-surface-200);
+  --semantic-color-text-on-brand: var(--primitives-color-base-white);
+  --semantic-color-text-primary: var(--primitives-color-gray-100);
+  --semantic-color-text-secondary: var(--primitives-color-gray-500);
+  --semantic-radius-full: var(--primitives-radius-full);
+  --semantic-radius-sm: var(--primitives-radius-100);
+  --semantic-spacing-inner: var(--primitives-space-200);
+  --semantic-spacing-md: var(--primitives-space-500);
+  --semantic-spacing-xl: var(--primitives-space-1000);
+  --semantic-spacing-xs: var(--primitives-space-100);
+  --text-body-lg-font-family: "Albert Sans", Helvetica;
+  --text-body-lg-font-size: 16px;
+  --text-body-lg-font-style: normal;
+  --text-body-lg-font-weight: 400;
+  --text-body-lg-letter-spacing: 0px;
+  --text-body-lg-line-height: 24px;
+  --text-body-md-font-family: "Albert Sans", Helvetica;
+  --text-body-md-font-size: 14px;
+  --text-body-md-font-style: normal;
+  --text-body-md-font-weight: 400;
+  --text-body-md-letter-spacing: 0px;
+  --text-body-md-line-height: 20px;
+  --text-title-lg-font-family: "Albert Sans", Helvetica;
+  --text-title-lg-font-size: 22px;
+  --text-title-lg-font-style: normal;
+  --text-title-lg-font-weight: 500;
+  --text-title-lg-letter-spacing: 0px;
+  --text-title-lg-line-height: 28px;
+}
+
+/*
+
+To enable a theme in your HTML, simply add one of the following data attributes to an HTML element, like so:
+
+<body data-semantic-mode="dark">
+    <!-- the rest of your content -->
+</body>
+
+You can apply the theme on any DOM node, not just the `body`
+
+*/
+
+[data-semantic-mode="dark"] {
+  --semantic-color-bg-floor: var(--primitives-color-surface-300);
+  --semantic-color-surface-default: var(--primitives-color-surface-100);
+  --semantic-color-surface-selected: var(--primitives-color-surface-200);
+  --semantic-color-text-primary: var(--primitives-color-gray-100);
+  --semantic-color-text-secondary: var(--primitives-color-gray-500);
+}
+
+[data-semantic-mode="light"] {
+  --semantic-color-bg-floor: var(--primitives-color-gray-100);
+  --semantic-color-surface-default: var(--primitives-color-base-white);
+  --semantic-color-surface-selected: var(--primitives-color-purple-50);
+  --semantic-color-text-primary: var(--primitives-color-surface-300);
+  --semantic-color-text-secondary: var(--primitives-color-gray-700);
+}
+
+:root {
+  --animate-spin: spin 1s linear infinite;
+}
+
+.animate-fade-in {
+  animation: fade-in 1s var(--animation-delay, 0s) ease forwards;
+}
+
+.animate-fade-up {
+  animation: fade-up 1s var(--animation-delay, 0s) ease forwards;
+}
+
+.animate-marquee {
+  animation: marquee var(--duration) infinite linear;
+}
+
+.animate-marquee-vertical {
+  animation: marquee-vertical var(--duration) linear infinite;
+}
+
+.animate-shimmer {
+  animation: shimmer 8s infinite;
+}
+
+.animate-spin {
+  animation: var(--animate-spin);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@keyframes image-glow {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.74, 0.25, 0.76, 1);
+  }
+
+  10% {
+    opacity: 0.7;
+    animation-timing-function: cubic-bezier(0.12, 0.01, 0.08, 0.99);
+  }
+
+  to {
+    opacity: 0.4;
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-up {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  90%,
+  to {
+    background-position: calc(-100% - var(--shimmer-width)) 0;
+  }
+
+  30%,
+  60% {
+    background-position: calc(100% + var(--shimmer-width)) 0;
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translate(0);
+  }
+
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
+
+@keyframes marquee-vertical {
+  0% {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
