@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { AccConnectOverlay } from "../AccConnectOverlay";
 
 const navigationItems = [
@@ -86,6 +87,7 @@ const UploadIcon = (): JSX.Element => {
 
 export const SettingsPageSection = (): JSX.Element => {
   const [isAccOverlayOpen, setIsAccOverlayOpen] = useState(false);
+  const navigate = useNavigate();
   const completedCount = 0;
   const totalCount = 5;
 
@@ -192,6 +194,10 @@ export const SettingsPageSection = (): JSX.Element => {
       <AccConnectOverlay
         open={isAccOverlayOpen}
         onClose={() => setIsAccOverlayOpen(false)}
+        onConfirm={() => {
+          setIsAccOverlayOpen(false);
+          navigate("/acc-success");
+        }}
       />
     </section>
   );

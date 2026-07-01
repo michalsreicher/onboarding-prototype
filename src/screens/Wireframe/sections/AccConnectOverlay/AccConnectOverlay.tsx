@@ -3,11 +3,13 @@ import { CSSProperties, useId } from "react";
 type AccConnectOverlayProps = {
   open: boolean;
   onClose: () => void;
+  onConfirm: () => void;
 };
 
 export const AccConnectOverlay = ({
   open,
   onClose,
+  onConfirm,
 }: AccConnectOverlayProps): JSX.Element | null => {
   const titleId = useId();
   const descriptionId = useId();
@@ -77,7 +79,7 @@ export const AccConnectOverlay = ({
           </button>
           <button
             type="button"
-            onClick={onClose}
+            onClick={onConfirm}
             className="inline-flex h-[42px] items-center justify-center gap-1.5 overflow-hidden rounded-full bg-[#5e41e3] px-[30px] py-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#434447]"
           >
             <span className="font-text-body-lg text-[length:var(--text-body-lg-font-size)] font-[number:var(--text-body-lg-font-weight)] leading-[var(--text-body-lg-line-height)] tracking-[var(--text-body-lg-letter-spacing)] text-white [font-style:var(--text-body-lg-font-style)]">
